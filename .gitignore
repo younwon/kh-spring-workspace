@@ -1,0 +1,32 @@
+# 워크스페이스 및 서버 설정
+.metadata/
+Servers/
+
+# OS 임시 파일
+.DS_Store
+Thumbs.db
+
+# Eclipse / STS 설정
+.settings/
+*.classpath
+*.project
+
+# IntelliJ IDEA 설정
+.idea/
+*.iml
+
+# 빌드 결과물 (Maven / Gradle)
+target/
+build/
+
+# 로그 및 임시 파일
+logs/
+*.log
+tmp/
+
+# 패키지 파일 (Spring Boot Maven Wrapper 제외)
+*.jar
+*.war
+!**/maven-wrapper.jar
+
+api.properties
