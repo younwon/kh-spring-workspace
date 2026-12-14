@@ -30,3 +30,7 @@ tmp/
 !**/maven-wrapper.jar
 
 api.properties
+
+# Gradle & Eclipse bin
+bin/
+.gradle/

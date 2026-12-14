@@ -4,9 +4,15 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>WelcomeToMyWeb</title>
 </head>
 <body>
+
+	<jsp:include page="include/header.jsp" />
+	
+	<jsp:include page="include/body.jsp" />
+	
+	<jsp:include page="include/footer.jsp" />
 
 </body>
 </html>

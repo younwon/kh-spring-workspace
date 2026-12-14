@@ -33,7 +33,7 @@ public class RevolutionController {
 	 * HTTP 상태코드 활용
 	 * 
 	 * 200 OK		      => 요청이 성공적으로 잘 이루어졌음
-	 * 201 Created  	      => 요청에 의해 데이터가 잘 만들어졌음
+	 * 201 Created  	  => 요청에 의해 데이터가 잘 만들어졌음
 	 * 400 Bad Request    => 잘못된 요청
 	 * 401 Unauthorized   => 인증 실패
 	 * 404 Not Found      => 없음
