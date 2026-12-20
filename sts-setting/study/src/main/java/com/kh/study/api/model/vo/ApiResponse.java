@@ -49,6 +49,11 @@ public class ApiResponse<T> {
 		return new ApiResponse<T>(404, "잘못된 요청입니다", null);
 	}
 	
+	// 404
+	public static <T> ApiResponse<T> notFound(String msg) {
+		return new ApiResponse<T>(404, msg, null);
+	}
+	
 	/*
 	 * static Factory pattern
 	 * 1. 메소드의 이름으로 역할을 의미할 수 있음 (가동성)

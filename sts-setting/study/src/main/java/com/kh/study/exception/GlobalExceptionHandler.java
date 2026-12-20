@@ -55,10 +55,14 @@ public class GlobalExceptionHandler {
 		
 		return ResponseEntity.badRequest().body(error);
 	}
+	@ExceptionHandler(NegativeSeqException.class)
+	public ResponseEntity<ApiResponse<Void>> handleNegativeSeq(NegativeSeqException e){
+		return ResponseEntity.badRequest().body(new ApiResponse<Void>(400, e.getMessage(), null));
+	}
 	
 	@ExceptionHandler(HumanNotFoundException.class)
 	public ResponseEntity<ApiResponse<Void>> handleNotFount(HumanNotFoundException e){
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.notFound());
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.notFound(e.getMessage()));
 	}
 	
 }
