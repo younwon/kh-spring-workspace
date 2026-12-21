@@ -1,0 +1,60 @@
+package com.kh.semi.member.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.kh.semi.member.model.dto.MemberDto;
+import com.kh.semi.member.model.service.MemberService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@RestController
+@RequestMapping("/api/members")
+@RequiredArgsConstructor
+public class MemberController {
+	
+	private final MemberService memberService;
+	
+	
+	@PostMapping
+	public ResponseEntity<Void> insertMember(@Valid @RequestBody MemberDto member){
+		memberService.insertMember(member);
+		return ResponseEntity.status(201).build();
+	}
+	
+	/*
+	 * 로그인 -> 인증(Authentication)
+	 * Session 로그인의 조건
+	 * 1. 인증된 사용자의 다음 요청은 반드시 그 사용자의 세센이 살아있는 같은 서버 인스턴스로 다시 돌아온다.
+	 * 2. 클라이언트는 쿠키를 자동으로 보관하고 자동으로 실어 보낼 능력이 있다
+	 * 
+	 * 1) 서버가 두 대로 늘어나면 => 스티키 세션(Sticky session)
+	 * 1_1) 부하불균형
+	 * 1_2) 인스턴스 장애에 대한 직접 노출
+	 * 1_3) 무중단 배포도 어려움
+	 * 
+	 * 2) 브라우저가 아닌 클라이언트
+	 * 2_1) 모바일앱(IOS/Android) : URLSession, OkHttp(CookieJar) -> 앱이 종료되거나 다시 설치되면 쿠키 저장소가 초기화)
+	 * 2_2) 분리 배포된 SPA(React, Vue) -> origin이 다름(프로토콜, 도메인, 포트가 모두 같음)
+	 * 
+	 * 원인 : 서버가 클라이언트의 정보를 들고있음
+	 * 인증된 사용자의 정보를 서버에서 보관하지말자 => 모든 요청이 자기 스스로를 증명하게 만들자 => 토큰기반인증방식 => JWT
+	 * 
+	 * JWT가 표준구현
+	 * 1. 표준 사양
+	 * 2. 언어 중립
+	 * 3. 내용이 자체 포함
+	 * 4. JSON기반
+	 * 문제점
+	 * 1. 탈취 => 토큰의 만료시간을 짧게함
+	 * 2. 갱신 => 토큰을 두 개 사용
+	 * 3. 로그아웃 
+	 */
+
+}
