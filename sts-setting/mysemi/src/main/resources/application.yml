@@ -1,0 +1,17 @@
+spring:
+  application:
+      name: mysemi
+  datasource:
+    url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    username: HOSPITAL
+    password: oracle
+
+server:
+  port: 8000
+
+mybatis:
+  configuration:
+    jdbc-type-for-null: NULL
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
