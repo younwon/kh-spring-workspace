@@ -1,4 +1,4 @@
-package com.kh.semi.member.model.dto;
+package com.kh.semi.auth.model.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

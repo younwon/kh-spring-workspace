@@ -15,3 +15,6 @@ mybatis:
     jdbc-type-for-null: NULL
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: bjLEOuzwmP+Eo8koAQD4Kq7paF+oimWWC48K9VT28vw=

@@ -1,11 +1,18 @@
 package com.kh.semi.member.controller;
 
+import java.util.Map;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.kh.semi.auth.model.vo.CustomUserDetails;
 import com.kh.semi.member.model.dto.MemberDto;
 import com.kh.semi.member.model.service.MemberService;
 
@@ -56,5 +63,25 @@ public class MemberController {
 	 * 2. 갱신 => 토큰을 두 개 사용
 	 * 3. 로그아웃 
 	 */
+	
+	/*
+	 * 1. JwtFilter  => 토큰 검증 => 파싱(subject) => DB조회(UserDetailsService) => CustomUserDetails 생성
+	 * 2. JwtFilter  => Authentication에 넣어 SecurityContextHolder에 저장
+	 * 3. 스프링      => Authentication에서 principal을 뽑으면 CustomUserDetails가 뽑힘
+	 */
+	@GetMapping("/me")
+	public ResponseEntity<?> me(@AuthenticationPrincipal CustomUserDetails user){
+		
+		//앞에서 JWT필터를 거쳐서 토큰의 사용자 정보를 SecurityContextHolder => Context => Authentication => principal
+		//Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		//CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();
+		// 어노테이션으로 대체
+		
+		log.info("user : {}", user);
+		
+		return ResponseEntity.ok(Map.of("memberId", user.getUsername(),
+										"memberName", user.getMemberName(),
+										"role", user.getAuthorities().iterator().next().getAuthority()));
+	}
 
 }

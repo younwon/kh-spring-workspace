@@ -13,9 +13,9 @@ public interface AuthMapper {
 					   MEMBER_ID
 					 , MEMBER_PWD
 					 , MEMBER_NAME
-					 , ROLE
 					 , STATUS
 					 , CREATE_DATE
+					 , ROLE
 				  FROM
 				  	   SEMI_MEMBER
 				 WHERE

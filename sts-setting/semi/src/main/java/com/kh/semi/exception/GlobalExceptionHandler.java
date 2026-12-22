@@ -11,6 +11,12 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+	
+	@ExceptionHandler(CustomAuthenticationExeption.class)
+	public ResponseEntity<ErrorResponse> handleAuthenticationError(CustomAuthenticationExeption e){
+		//400인지 401인지 모르게 무조건 401로 응답
+		return ResponseEntity.status(401).body(new ErrorResponse(401, e.getMessage(), null));
+	}
 
 	@ExceptionHandler(DuplicateIdException.class)
 	public ResponseEntity<ErrorResponse> handleDuplicateId(DuplicateIdException e){
