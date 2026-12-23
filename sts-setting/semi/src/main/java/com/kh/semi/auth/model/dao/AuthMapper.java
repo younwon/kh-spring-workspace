@@ -1,5 +1,7 @@
 package com.kh.semi.auth.model.dao;
 
+import java.util.Optional;
+
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -23,6 +25,6 @@ public interface AuthMapper {
 				   AND
 				   	   MEMBER_ID = #{username}
 			""")
-	Member loadUser(String username);
+	Optional<Member> loadUser(String username);
 
 }

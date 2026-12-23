@@ -30,13 +30,13 @@ public class UserDetailsServiceImpl implements UserDetailsService{
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		//log.info("username이 뭐지? : {}", username);
 		
-		Member user = authMapper.loadUser(username);
+		Member user = authMapper.loadUser(username).orElseThrow(() -> new UsernameNotFoundException("존재하지 않는 회원입니다"));
 		
+		/*
 		if (user == null) {
 			throw new  UsernameNotFoundException("입력하신 아이디는 없는 아이디입니다");
 		}
 		
-		/*
 		String role = user.getRole();
 		GrantedAuthority authority = new SimpleGrantedAuthority(role);
 		List<GrantedAuthority> authorities = Collections.singletonList(authority);

@@ -59,6 +59,7 @@ public class SecurityConfig {
 					requests.requestMatchers(HttpMethod.POST, "/api/members", "/api/auth/login").permitAll();
 					requests.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
 					requests.requestMatchers("/api/admin").hasAuthority("ROLE_ADMIN"); //인증정보를 담는 필터는 AuthorizationFilter 이전에 있어야한다
+					requests.requestMatchers("/error").permitAll();
 					requests.anyRequest().authenticated();
 				}).exceptionHandling(e -> e.authenticationEntryPoint(
 						new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)

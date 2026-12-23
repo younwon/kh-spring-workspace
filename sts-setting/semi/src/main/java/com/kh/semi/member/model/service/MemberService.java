@@ -4,12 +4,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.kh.semi.auth.model.vo.CustomUserDetails;
+import com.kh.semi.exception.CustomAuthenticationExeption;
 import com.kh.semi.exception.DuplicateIdException;
 import com.kh.semi.exception.FailInsertMemberException;
 import com.kh.semi.member.model.dao.MemberMapper;
 import com.kh.semi.member.model.dto.MemberDto;
+import com.kh.semi.member.model.dto.UpdatePasswordDto;
 import com.kh.semi.member.model.vo.Member;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -53,6 +57,39 @@ public class MemberService {
 			throw new FailInsertMemberException("Rollback됨");
 		}
 		
+	}
+
+	@Transactional
+	public void changePassword(CustomUserDetails user, UpdatePasswordDto upd) {
+		// 1. upd => 변경 전 비밀번호, 변경 후 비밀번호, user => DB에서 조회해온 사용장의 정보
+		// 2. 비밀번호값에 대한 유효성 검증 => @Valid
+		// 3. 현재 요청을 배낸 사용자가 입력한 기존의 비밀번호가 DB에 저장된 비밀번호와 매칭이 잘 되는지 확인
+		String memberPwd = upd.getMemberPwd();
+		String encodedPwd = user.getPassword();
+		
+		matchingPassword(memberPwd, encodedPwd);
+		
+		// 4. 새로운 비밀번호 encoding
+		String newPassword = passwordEncoder.encode(upd.getUpdatePwd());
+		// 5. Mapper로 PK및 새 비밀번호를 전달 후 UPDATE
+		
+		memberMapper.changePassword(user.getUsername(), newPassword);
+		
+		
+	}
+
+	public void deleteByPassword(CustomUserDetails user, String password) {
+		
+		matchingPassword(password, user.getPassword());
+		
+		memberMapper.deleteByPassword(user.getUsername());
+		
+	}
+	
+	private void matchingPassword(String rawPassword, String encodedPassword) {
+		if (!passwordEncoder.matches(rawPassword, encodedPassword)) {
+			throw new CustomAuthenticationExeption("비밀번호가 일치하지 않습니다");
+		}
 	}
 	
 	

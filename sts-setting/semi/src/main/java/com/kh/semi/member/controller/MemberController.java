@@ -2,11 +2,14 @@ package com.kh.semi.member.controller;
 
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.semi.auth.model.vo.CustomUserDetails;
 import com.kh.semi.member.model.dto.MemberDto;
+import com.kh.semi.member.model.dto.PasswordDto;
+import com.kh.semi.member.model.dto.UpdatePasswordDto;
 import com.kh.semi.member.model.service.MemberService;
 
 import jakarta.validation.Valid;
@@ -25,6 +30,39 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/api/members")
 @RequiredArgsConstructor
 public class MemberController {
+	
+	// 회원이름바꾸기 구현하기, 로그인, 회원가입, 내정보조회 실행 흐름 그림그리기
+	// 포트폴리오 유형 -> 프로그램 만들고 발표 1울 5일 평가 공개
+	/*
+	 * 기간 : 12/23(수) ~ 1/5(화)
+	 * 발표 : 12/24(주제발표), 12/30(중간점검) 1/5(화)
+	 * 주제, 기술스택 : 수업시간에 배운 내용안에서는 완전 자유 -> 안배운내용으로는 X
+	 * AI 활용 : 가능
+	 * 
+	 * [ 최소 조건 ]
+	 * - 로그인
+	 * - 핵심 기능 1개의 CRUD
+	 * - 기능 많다고 점수없음 본인이 만든 코드를 얼마나 잘 이해하고 있는가가 중요
+	 * 
+	 * 참고사항 : 기능이 많다고 추가점수 안줌
+	 * [ 발표 ]
+	 * 1인당 최대 5분
+	 * 시연(영상) + 핵심기능의 흐름 설명 1개만
+	 * 
+	 * 질의응답 => 채점기준 => 좋은 질문하면 가산점
+	 * 공통 질문
+	 * 1. 이 기능의 요청이 들어와서 응답이 나갈때까지 설명해보세요
+	 * 2. 이 기술을 왜 골랐고 다른 선택지는 없었나요?
+	 * 
+	 * 추가질문 : 저기 몇행 지우면 어떻게됨? 이 클래스는 왜 2개로 나눔?
+	 * 
+	 * 질문 -> AI가 해줬어요 혹은 수업시간에 이렇게 했어요는 최악 -> 바로 재평가
+	 * 발표 금지어 -> 다들 아시는것처럼, 수업시간에 한대로
+	 * 
+	 * 주제 정할때 사용자가 해야할 딱 한가지의 행동만 정하고 문장으로 정의 => 나의 서비스는 누가 + 무슨 불편 + 어떻게 해결
+	 * 프로세스 생각하기 => 회원가입 -> 로그인 -> 전체보기 -> 인풋요소 검색 -> 상세보기
+	 * 딱 필요한거만 고르기 => 인풋요소 검색 -> 상세보기
+	 */
 	
 	private final MemberService memberService;
 	
@@ -82,6 +120,25 @@ public class MemberController {
 		return ResponseEntity.ok(Map.of("memberId", user.getUsername(),
 										"memberName", user.getMemberName(),
 										"role", user.getAuthorities().iterator().next().getAuthority()));
+	}
+	
+	//비밀번호 변경
+	@PatchMapping
+	public ResponseEntity<Void> changePassword(@RequestBody @Valid UpdatePasswordDto upd,
+											   @AuthenticationPrincipal CustomUserDetails user){
+		
+		//log.info("요청 보낸 사용자의 아이디 : {}", user.getUsername());
+		
+		memberService.changePassword(user, upd);
+		return ResponseEntity.ok().build();
+	}
+	
+	@DeleteMapping
+	public ResponseEntity<Void> deleteByPassword(@Valid @RequestBody PasswordDto password,
+												 @AuthenticationPrincipal CustomUserDetails user){
+		
+		memberService.deleteByPassword(user, password.getPassword());
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 	}
 
 }
