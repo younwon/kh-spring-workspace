@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor // Jackson이 JSON을 객체로 역질렬화할 때 기본 생성자로 빈 객체를 먼저 만듬
+@AllArgsConstructor // 테스트 코드 작성 시 객체를 한 줄로 편하게 생성하거나, @Builder와 함께 쓸 때 필요
 @Getter
 @Setter
 @ToString

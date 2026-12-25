@@ -8,5 +8,5 @@ import lombok.Data;
 public class ErrorResponse {
 	private int code;
 	private String msg;
-	private Object data;
+	private Object data; // 제네릭으로 하면 컴파일 시점에 검사가능
 }
