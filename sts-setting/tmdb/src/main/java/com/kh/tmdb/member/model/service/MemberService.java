@@ -25,11 +25,15 @@ public class MemberService {
 	@Transactional
 	public void insertMember(RequestMemberDto requestMember) {
 		// 중복된 ID가 있는지 확인
+		log.info("아이디 : {}", requestMember.getMemberId());
 		int count = memberMapper.countByMemberId(requestMember.getMemberId());
+		log.info("count : {} ", count);
 		
 		if (count > 0) {
+			log.info("조건문으로 들어옴");
 			throw new DuplicateIdException("이미 존재하는 아이디 입니다.");
 		}
+		log.info("조건문 무시하고 넘어옴");
 		
 		Member member = Member.of(requestMember.getMemberId(), passwordEncoder.encode(requestMember.getMemberPwd()), 
 								  requestMember.getMemberName(), requestMember.getMemberEmail());

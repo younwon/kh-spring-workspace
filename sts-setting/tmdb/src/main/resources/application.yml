@@ -17,3 +17,6 @@ mybatis:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   mapper-locations: classpath:mapper/*.xml
   type-aliases-package: com.kh.tmdb.member.model.vo
+
+jwt:
+  secret: c3ByaW5nLWJvb3Qtand0LXRlc3Qtc2VjcmV0LWtleS0yMDI2MTIyNw==

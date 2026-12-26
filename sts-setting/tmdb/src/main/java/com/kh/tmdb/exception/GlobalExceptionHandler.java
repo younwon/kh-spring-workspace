@@ -1,5 +1,6 @@
 package com.kh.tmdb.exception;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,6 +10,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.dao.DuplicateKeyException;
 
 import com.kh.tmdb.exception.model.dto.ErrorResponse;
 
@@ -39,5 +41,6 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ErrorResponse<Void>> handleInsert(InsertFailedException e){
 		return ResponseEntity.badRequest().body(ErrorResponse.of(400, e.getMessage()));
 	}
+	
 	
 }

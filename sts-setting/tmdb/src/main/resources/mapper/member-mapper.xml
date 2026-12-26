@@ -5,8 +5,7 @@
   
   <mapper namespace="com.kh.tmdb.member.model.dao.MemberMapper">
   
-	  <select id="countByMemberId"
-	  		  resultType="_int">
+	  <select id="countByMemberId">
 	  	SELECT
 	  		   COUNT(*)
 	  	   FROM
@@ -14,7 +13,7 @@
 	  	  WHERE
 	  	  	    MEMBER_ID = #{memberId}
 	  	    AND
-	  	    	MEMBER_STATUS = 'n'
+	  	    	MEMBER_STATUS = 'N'
 	  </select>
 	  
 	  <insert id="insertMember">
