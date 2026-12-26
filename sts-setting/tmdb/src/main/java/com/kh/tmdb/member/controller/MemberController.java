@@ -25,6 +25,6 @@ public class MemberController {
 	public ResponseEntity<Void> insertMember(@Valid @RequestBody RequestMemberDto member){
 		log.info("ID : {}, PW : {}, 이름 : {}, 이메일 : {}", member.getMemberId(), member.getMemberPwd(), member.getMemberName(), member.getMemberEmail());
 		memberService.insertMember(member);
-		return null;
+		return ResponseEntity.status(201).build();
 	}
 }

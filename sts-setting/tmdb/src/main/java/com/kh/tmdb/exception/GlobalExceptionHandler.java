@@ -26,16 +26,17 @@ public class GlobalExceptionHandler {
 	}
 	
 	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public ResponseEntity<ErrorResponse<Void>> handleMethodArgumentNotValid(MethodArgumentNotValidException e){
-		List<FieldError> err = e.getBindingResult().getFieldErrors();
-		for (int i = 0; i < err.size(); i++) {
-			log.info("필드명 : {}, 메시지 : {}", err.get(i).getField(), err.get(i).getDefaultMessage());
-		}
+	public ResponseEntity<ErrorResponse<Map<String, String>>> handleMethodArgumentNotValid(MethodArgumentNotValidException e){
 		
-		//여러 에러 메시지를 하나에 담아서 보내려고 이렇게 한거임 밑에 코드 보고 이어서 하면됨
-		//Map<String, String> error = new HashMap<>();
-		//e.getBindingResult().getFieldErrors().forEach(err -> error.put(err.getField(), err.getDefaultMessage()));
+		//여러 에러 메시지를 하나에 담아서 보내기
+		Map<String, String> error = new HashMap<>();
+		e.getBindingResult().getFieldErrors().forEach(err -> error.put(err.getField(), err.getDefaultMessage()));
 		
+		return ResponseEntity.badRequest().body(ErrorResponse.of(400, error));
+	}
+	
+	@ExceptionHandler(InsertFailedException.class)
+	public ResponseEntity<ErrorResponse<Void>> handleInsert(InsertFailedException e){
 		return ResponseEntity.badRequest().body(ErrorResponse.of(400, e.getMessage()));
 	}
 	

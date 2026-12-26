@@ -16,5 +16,28 @@
 	  	    AND
 	  	    	MEMBER_STATUS = 'n'
 	  </select>
+	  
+	  <insert id="insertMember">
+	  	INSERT
+	  	  INTO
+	  	  	   TMDB_MEMBER
+	  	  	   (
+	  	  	   MEMBER_NO
+	  	  	 , MEMBER_ID
+	  	  	 , MEMBER_PWD
+	  	  	 , MEMBER_NAME
+	  	  	 , MEMBER_EMAIL
+	  	  	 , ROLE
+	  	  	   )
+	  	VALUES
+	  		   (
+	  		   SEQ_TNO.NEXTVAL
+	  		 , #{memberId}
+	  		 , #{memberPwd}
+	  		 , #{memberName}
+	  		 , #{memberEmail}
+	  		 , #{role}
+	  		   )
+	  </insert>
   
   </mapper>

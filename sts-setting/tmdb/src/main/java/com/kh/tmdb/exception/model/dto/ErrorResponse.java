@@ -14,6 +14,10 @@ public class ErrorResponse<T> {
 		return new ErrorResponse<>(code, msg, null);
 	}
 	
+	public static <T> ErrorResponse<T> of(int code, T data){
+		return new ErrorResponse<T>(code, null, data);
+	}
+	
 	public static <T> ErrorResponse<T> of(int code, String msg, T data) {
 		return new ErrorResponse<>(code, msg, data);
 	}
