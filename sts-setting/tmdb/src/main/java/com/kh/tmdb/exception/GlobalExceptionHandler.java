@@ -42,5 +42,10 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.badRequest().body(ErrorResponse.of(400, e.getMessage()));
 	}
 	
+	@ExceptionHandler(CustomAuthenticationException.class)
+	public ResponseEntity<ErrorResponse<Void>> handleCustomAuthentication(CustomAuthenticationException e){
+		return ResponseEntity.badRequest().body(ErrorResponse.of(400, e.getMessage()));
+	}
+	
 	
 }

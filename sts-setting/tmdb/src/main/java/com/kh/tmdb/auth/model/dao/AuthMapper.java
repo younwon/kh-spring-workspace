@@ -1,5 +1,7 @@
 package com.kh.tmdb.auth.model.dao;
 
+import java.util.Optional;
+
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -10,7 +12,8 @@ public interface AuthMapper {
 
 	@Select("""
 				SELECT
-					   MEMBER_ID
+					   MEMBER_NO
+				 	 , MEMBER_ID
 					 , MEMBER_PWD
 					 , MEMBER_NAME
 					 , MEMBER_EMAIL
@@ -24,6 +27,6 @@ public interface AuthMapper {
 				   AND
 				   	   MEMBER_ID = #{username}
 			""")
-	Member loadUser(String username);
+	Optional<Member> loadUser(String username);
 
 }

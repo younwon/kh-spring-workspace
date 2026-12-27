@@ -6,6 +6,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.kh.tmdb.auth.model.dao.AuthMapper;
+import com.kh.tmdb.auth.model.vo.CustomUserDetails;
 import com.kh.tmdb.member.model.vo.Member;
 
 import lombok.RequiredArgsConstructor;
@@ -21,10 +22,10 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		
-		Member user = authMapper.loadUser(username);
-		log.info("조회 결과 : {}", user);
+		Member user = authMapper.loadUser(username).orElseThrow(() -> new UsernameNotFoundException("존재하지 않는 회원입니다"));
+		log.info("조회 결과 : {}", user.getMemberEmail());
 		
-		return null;
+		return CustomUserDetails.of(user);
 	}
 
 }

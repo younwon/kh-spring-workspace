@@ -22,7 +22,6 @@ public class AuthController {
 	
 	@PostMapping("/login")
 	public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDto loginRequest){
-		log.info("요청옴???");
 		authService.login(loginRequest);
 		return null;
 	}
