@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.tmdb.auth.model.dto.LoginRequestDto;
+import com.kh.tmdb.auth.model.dto.LoginResponseDto;
 import com.kh.tmdb.auth.model.service.AuthService;
 
 import jakarta.validation.Valid;
@@ -21,8 +22,8 @@ public class AuthController {
 	private final AuthService authService;
 	
 	@PostMapping("/login")
-	public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDto loginRequest){
-		authService.login(loginRequest);
-		return null;
+	public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequest){
+		LoginResponseDto res = authService.login(loginRequest);
+		return ResponseEntity.ok(res);
 	}
 }

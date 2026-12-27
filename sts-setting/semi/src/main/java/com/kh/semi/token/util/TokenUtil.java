@@ -30,7 +30,7 @@ public class TokenUtil {
 	
 	@PostConstruct
 	public void init() {
-		byte[] arr = Base64.getDecoder().decode(secretKey);
+		byte[] arr = Base64.getDecoder().decode(secretKey); //Base64로 인코딩된 일반 문자열 바이트 배열로 복원
 		this.key = Keys.hmacShaKeyFor(arr);
 	}
 	
