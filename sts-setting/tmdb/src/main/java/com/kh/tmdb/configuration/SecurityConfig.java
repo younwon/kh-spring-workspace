@@ -13,12 +13,17 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import com.kh.tmdb.configuration.filter.JwtFilter;
 
 import lombok.RequiredArgsConstructor;
 
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
+	
+	private final JwtFilter jwtFilter;
 	
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
@@ -31,10 +36,12 @@ public class SecurityConfig {
 					requests.requestMatchers(HttpMethod.POST, "/api/members", "/api/auth/login").permitAll();
 					requests.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
 					requests.requestMatchers("/error").permitAll();
+					requests.anyRequest().authenticated();
 				}).exceptionHandling(e -> e.authenticationEntryPoint(
 						new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
 						))
 				.sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 				.build();
 	}
 	

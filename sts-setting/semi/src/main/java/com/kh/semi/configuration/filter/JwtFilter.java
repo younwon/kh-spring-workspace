@@ -74,12 +74,14 @@ public class JwtFilter extends OncePerRequestFilter{
 			response.setStatus(401);
 			response.setContentType("application/json; charset=UTF-8");
 			response.getWriter().write("{\"cod\":401,\"msg\":\"만료된토큰입니다\"}");
+			SecurityContextHolder.clearContext();
 			
 			return;
 		} catch (JwtException | UsernameNotFoundException e) {
 			response.setStatus(401);
 			response.setContentType("application/json; charset=UTF-8");
-			response.getWriter().write("{\"cod\":401,\"msg\":\"유효하지 않은 토큰입니다\"}");
+			response.getWriter().write("{\"code\":401,\"msg\":\"유효하지 않은 토큰입니다\"}");
+			SecurityContextHolder.clearContext();
 			
 			return;
 		}

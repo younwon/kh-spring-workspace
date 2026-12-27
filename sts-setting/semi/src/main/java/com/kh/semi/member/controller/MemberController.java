@@ -77,7 +77,7 @@ public class MemberController {
 	 * 3. 스프링      => Authentication에서 principal을 뽑으면 CustomUserDetails가 뽑힘
 	 */
 	@GetMapping("/me")
-	public ResponseEntity<?> me(@AuthenticationPrincipal CustomUserDetails user){
+	public ResponseEntity<Map<String, String>> me(@AuthenticationPrincipal CustomUserDetails user){
 		
 		//앞에서 JWT필터를 거쳐서 토큰의 사용자 정보를 SecurityContextHolder => Context => Authentication => principal
 		//Authentication auth = SecurityContextHolder.getContext().getAuthentication();

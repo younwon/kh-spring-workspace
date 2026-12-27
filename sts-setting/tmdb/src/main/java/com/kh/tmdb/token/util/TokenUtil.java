@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 import com.kh.tmdb.auth.model.vo.CustomUserDetails;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
@@ -48,6 +49,10 @@ public class TokenUtil {
 				   .claim("memberName", user.getMemberName()) //Payload에 추가할 커스텀 클레임(key-value)
 				   .signWith(key) // Signature 만들때 사용할 key
 				   .compact(); //토큰(Header.Payload.Signature)을 반환
+	}
+
+	public Claims parseJwt(String token) {
+		return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
 	}
 	
 	

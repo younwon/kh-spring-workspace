@@ -23,7 +23,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		
 		Member user = authMapper.loadUser(username).orElseThrow(() -> new UsernameNotFoundException("존재하지 않는 회원입니다"));
-		log.info("조회 결과 : {}", user.getMemberEmail());
+		log.info("조회 결과 : {}", user);
 		
 		return CustomUserDetails.of(user);
 	}
