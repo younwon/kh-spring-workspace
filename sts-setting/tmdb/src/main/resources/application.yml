@@ -6,6 +6,8 @@ spring:
     driver-class-name: oracle.jdbc.driver.OracleDriver
     username: HOSPITAL
     password: oracle
+  config:
+    import: classpath:api.properties
 
 server:
   port: 8000
@@ -15,8 +17,5 @@ mybatis:
     jdbc-type-for-null: null
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-  mapper-locations: classpath:mapper/*.xml
+  mapper-locations: classpath*:mapper/*.xml
   type-aliases-package: com.kh.tmdb.member.model.vo
-
-jwt:
-  secret: c3ByaW5nLWJvb3Qtand0LXRlc3Qtc2VjcmV0LWtleS0yMDI2MTIyNw==
