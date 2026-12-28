@@ -35,6 +35,7 @@ public class AuthService {
 		
 		Authentication auth = null; 
 		
+		
 		try {
 			auth = authenticationManager.authenticate(
 					// 미인증 토큰 생성 -> DaoAuthenticationProvider가 UserDetailsService.loadUserByUsername(memberId) 호출
@@ -42,7 +43,10 @@ public class AuthService {
 					new UsernamePasswordAuthenticationToken(lrd.getMemberId(), lrd.getMemberPwd()) 
 					);			
 		} catch (AuthenticationException e) {
-			throw new CustomAuthenticationExeption("아이디 또는 비밀번호가 일치하지 않습니다");
+		    log.error("로그인 인증 처리 실패", e);
+		    throw new CustomAuthenticationExeption(
+		        "아이디 또는 비밀번호가 일치하지 않습니다", e
+		    );
 		}
 		
 		CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();

@@ -59,16 +59,20 @@ public class JwtFilter extends OncePerRequestFilter{
 			
 			UserDetails user = userDetailsService.loadUserByUsername(username);
 			
+			//인증(Authentication)객체 생성(인자 3개는 principal, credentials, authorities 순이다)
 			UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+			// IP주소 같은 부가 접속 정보 details에 저장
 			authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 			
-			SecurityContextHolder.getContext().setAuthentication(authentication);
+			SecurityContextHolder.getContext().setAuthentication(authentication); // 인증객체 저장
 			
-		} catch (JwtException| UsernameNotFoundException e) {
+		} catch (JwtException| UsernameNotFoundException | IllegalArgumentException e) {
 			response.setStatus(401);
 			response.setContentType("application/json; charset=UTF-8");
-			response.getWriter().write("{\"code\":401, \"msg\":\"만료된 토큰입니다.\"}");
+			response.getWriter().write("{\"code\":401, \"msg\":\"유효하지 않거나 만료된 토큰입니다.\"}");
 			SecurityContextHolder.clearContext();
+			
+			return;
 		}
 		
 		filterChain.doFilter(request, response);

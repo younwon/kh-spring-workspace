@@ -35,6 +35,7 @@ public class SecurityConfig {
 				.authorizeHttpRequests(requests -> {
 					requests.requestMatchers(HttpMethod.POST, "/api/members", "/api/auth/login").permitAll();
 					requests.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
+					requests.requestMatchers(HttpMethod.GET, "/api/media/**").permitAll();
 					requests.requestMatchers("/error").permitAll();
 					requests.anyRequest().authenticated();
 				}).exceptionHandling(e -> e.authenticationEntryPoint(

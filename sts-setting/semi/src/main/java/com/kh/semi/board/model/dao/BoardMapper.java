@@ -17,5 +17,9 @@ public interface BoardMapper {
 	List<BoardSummary> findAll(@Param("offset") int offset, @Param("size") int size);
 
 	Optional<Board> findByBoardNo(Long boardNo);
+
+	void updateBoard(@Param("board") Board updateBoard, @Param("boardNo") Long boardNo);
+
+	void deleteByBoardNo(Long boardNo);
 	
 }

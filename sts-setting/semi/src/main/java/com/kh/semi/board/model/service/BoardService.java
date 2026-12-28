@@ -12,6 +12,7 @@ import com.kh.semi.board.model.dto.BoardRequestDto;
 import com.kh.semi.board.model.dto.BoardResponseDto;
 import com.kh.semi.board.model.vo.Board;
 import com.kh.semi.board.model.vo.BoardSummary;
+import com.kh.semi.exception.CustomAuthenticationExeption;
 import com.kh.semi.file.FileService;
 
 import jakarta.validation.Valid;
@@ -59,6 +60,34 @@ public class BoardService {
 		return 	BoardResponseDto.from(boardMapper.findByBoardNo(boardNo)
 												 .orElseThrow(() -> new RuntimeException("잘못된 요청입니다")));
 	}
+
+	public void updateBoard(@Valid BoardRequestDto brd, Long boardNo, MultipartFile file, CustomUserDetails user) {
+		validateUser(boardNo, user.getUsername());
+		
+		Board updateBoard = Board.of(brd, user.getUsername(), storeIfPresent(file));
+		boardMapper.updateBoard(updateBoard, boardNo);
+		
+	}
+
+	public void deleteByBoardNo(Long boardNo, CustomUserDetails user) {
+		validateUser(boardNo, user.getUsername());
+		boardMapper.deleteByBoardNo(boardNo);
+	}
+	
+	private void validateUser(Long boardNo, String username) {
+		BoardResponseDto board = findByBoardNo(boardNo);
+		
+		if (!board.getBoardWriter().equals(username)) {
+			throw new CustomAuthenticationExeption("잘못된 요청입니다");
+		}
+	}
+	
+	/*
+	 * BOARD CRUD 끝
+	 * 
+	 * 돌아가는 코드를 AI가 작성해 줬을 때 이것을 알아보기 위함
+	 * 이상한 요청이 와도 버틸 수 있는지, 왜 이렇게 짯는지
+	 */
 	
 	
 	
