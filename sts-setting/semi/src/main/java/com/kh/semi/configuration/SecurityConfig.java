@@ -1,5 +1,8 @@
 package com.kh.semi.configuration;
 
+import java.util.Arrays;
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,6 +19,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.kh.semi.configuration.filter.JwtFilter;
 
@@ -55,6 +61,8 @@ public class SecurityConfig {
 				.formLogin(AbstractHttpConfigurer::disable) // SpringScurity가 기본 제공하는 HTML 로그인 폼 페이지와 세션 기반 로그인 처리
 				.httpBasic(AbstractHttpConfigurer::disable) // 브라우저 기본 팝업창에 아이디·비밀번호를 Base64로 인코딩해 매 요청마다 보내는 구식 인증 방식
 				.csrf(AbstractHttpConfigurer::disable) // 세션과 쿠키를 노리는 요청 위조(CSRF)방어 기능 해제 토큰방식에는 필요하지 않으면 켜두면 POST, PUT, DELETE 요청이 차단됨
+				.cors(Customizer.withDefaults())
+				//.cors(cors -> cors.configurationSource(corsConfigurationSource()))
 				.authorizeHttpRequests(requests -> {
 					requests.requestMatchers(HttpMethod.POST, "/api/members", "/api/auth/login").permitAll(); //POST방식의 회원가입 로그인 허용
 					requests.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll(); // Swagger화면과 API명세 JSON 허용
@@ -62,6 +70,7 @@ public class SecurityConfig {
 					requests.requestMatchers("/error").permitAll(); // @Vaild 혹은 다른 예외가 터지면 스프링 부트는 기본 에러 응답을 만들기 위해 내부적으로 /error경로로 이동 이때 permitAll()로 열려 있지 않으면, /error로 넘어가는 순간 시큐리티가 막아서 원래 에러 대신 401 Unauthorized로 덮어씌워집니다.
 					
 					requests.requestMatchers(HttpMethod.GET, "/api/boards/**", "/uploads/**", "/api/comments").permitAll();
+					
 					
 					requests.anyRequest().authenticated(); // 위 규칙들 제외 모든 요청은 로그인(인증)을 거치도록 막음
 				}).exceptionHandling(e -> e.authenticationEntryPoint( //인증 실패 시 응답 방식 지정
@@ -87,6 +96,18 @@ public class SecurityConfig {
 	@Bean
 	public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) {
 		return authConfig.getAuthenticationManager();
+	}
+	
+	@Bean
+	public CorsConfigurationSource corsConfigurationSource() {
+		CorsConfiguration configuration = new CorsConfiguration();
+		configuration.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174"));
+		configuration.setAllowedMethods(List.of("POST", "GET", "PATCH", "DELETE", "PUT", "OPTIONS")); //OPTIONS는 브라우저가 맨처음 보내는 요청
+		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+		configuration.setAllowCredentials(true); // 쿠키관련 설정
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/**", configuration);
+		return source;
 	}
 	
 	/*

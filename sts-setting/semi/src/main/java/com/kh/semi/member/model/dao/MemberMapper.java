@@ -14,7 +14,7 @@ public interface MemberMapper {
 	@Insert("INSERT INTO SEMI_MEMBER(MEMBER_ID, MEMBER_PWD, MEMBER_NAME, ROLE) VALUES(#{memberId}, #{memberPwd}, #{memberName}, #{role})")
 	int insertMember(Member member);
 
-	@Select("SELECT COUNT(*) FROM SEMI_MEMBER WHERE MEMBER_ID = #{memberId} AND STATUS = 'n'")
+	@Select("SELECT COUNT(*) FROM SEMI_MEMBER WHERE MEMBER_ID = #{memberId} AND STATUS = 'N'")
 	int countByMemberId(String memberId);
 
 	@Update("UPDATE SEMI_MEMBER SET MEMBER_PWD = #{newPassword} WHERE MEMBER_ID = #{username} AND STATUS = 'N'")

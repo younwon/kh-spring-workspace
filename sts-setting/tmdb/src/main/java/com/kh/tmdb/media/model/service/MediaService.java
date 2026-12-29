@@ -9,14 +9,19 @@ import java.net.http.HttpResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class MediaService {
 	
 	@Value("${tmdb.api.key}")
 	private String token;
+	private final ObjectMapper objectMapper; // 스트링을 DTO로 파싱하는 Jackson의 클래스
 	
 	public String selectMedia(int pageNo) {
 		log.info(token);
