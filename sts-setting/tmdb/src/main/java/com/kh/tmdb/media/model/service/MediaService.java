@@ -9,6 +9,8 @@ import java.net.http.HttpResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import lombok.RequiredArgsConstructor;
@@ -21,21 +23,25 @@ public class MediaService {
 	
 	@Value("${tmdb.api.key}")
 	private String token;
-	private final ObjectMapper objectMapper; // 스트링을 DTO로 파싱하는 Jackson의 클래스
+	
+	//private final ObjectMapper objectMapper;
 	
 	public String selectMedia(int pageNo) {
 		log.info(token);
 		HttpRequest request = HttpRequest.newBuilder()
 			    .uri(URI.create("https://api.themoviedb.org/3/trending/all/day?language=ko-KR&page="+pageNo))
-			    .header("accept", "application/json")
+			    .header("accept", "application/json")//JSON형식으로 응답
 			    .header("Authorization", "Bearer "+ token)
 			    .method("GET", HttpRequest.BodyPublishers.noBody())
 			    .build();
 		HttpResponse<String> response = null;
 		try {
 			response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-			System.out.println(response.body());
-		} catch (IOException | InterruptedException e) {
+			log.info("{}", response.body());
+			
+			//JsonNode results = objectMapper.readTree(response.body()).get("results");
+			
+		} catch (IOException | InterruptedException  e) {
 			e.printStackTrace();
 		}
 		
