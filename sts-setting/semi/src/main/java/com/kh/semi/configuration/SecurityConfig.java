@@ -69,7 +69,7 @@ public class SecurityConfig {
 					requests.requestMatchers("/api/admin").hasAuthority("ROLE_ADMIN"); //인증정보를 담는 필터는 AuthorizationFilter 이전에 있어야한다
 					requests.requestMatchers("/error").permitAll(); // @Vaild 혹은 다른 예외가 터지면 스프링 부트는 기본 에러 응답을 만들기 위해 내부적으로 /error경로로 이동 이때 permitAll()로 열려 있지 않으면, /error로 넘어가는 순간 시큐리티가 막아서 원래 에러 대신 401 Unauthorized로 덮어씌워집니다.
 					
-					requests.requestMatchers(HttpMethod.GET, "/api/boards/**", "/uploads/**", "/api/comments").permitAll();
+					requests.requestMatchers(HttpMethod.GET, "/api/boards/**", "/uploads/**", "/api/comments", "/api/chat").permitAll();
 					
 					
 					requests.anyRequest().authenticated(); // 위 규칙들 제외 모든 요청은 로그인(인증)을 거치도록 막음
